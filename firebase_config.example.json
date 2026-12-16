@@ -1,0 +1,6 @@
+{
+  "useFirebase": false,
+  "apiKey": "PASTE_FIREBASE_WEB_API_KEY_HERE",
+  "projectId": "YOUR_FIREBASE_PROJECT_ID",
+  "emailLinkContinueUrl": "https://YOUR_FIREBASE_PROJECT_ID.firebaseapp.com"
+}

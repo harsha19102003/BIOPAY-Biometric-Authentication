@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedInAs(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read: if signedInAs(uid);
+      allow create: if signedInAs(uid)
+        && request.resource.data.keys().hasOnly([
+          'bioId', 'fullName', 'email', 'biometricRegistered',
+          'accountStatus', 'createdAt'
+        ])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.accountStatus == 'ACTIVE';
+      allow update: if signedInAs(uid)
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['fullName', 'biometricRegistered'])
+        && request.resource.data.bioId == resource.data.bioId
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.accountStatus == resource.data.accountStatus
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+    }
+
+    // Wallets, balances, ledger entries and payment statuses are never client-writable.
+    match /wallets/{document=**} { allow read, write: if false; }
+    match /transactions/{document=**} { allow read, write: if false; }
+    match /ledgerEntries/{document=**} { allow read, write: if false; }
+  }
+}

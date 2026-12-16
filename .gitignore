@@ -1,0 +1,31 @@
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local SQLite databases & backups (user accounts, wallets, encrypted templates)
+database/
+*.db
+*.sqlite
+*.sqlite3
+backup/
+backups/
+
+# Secrets & local Firebase configuration (keep firebase_config.example.json tracked)
+firebase_config.json
+.env
+*.key
+*.pem
+
+# Logs, OS & temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
